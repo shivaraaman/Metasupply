@@ -88,7 +88,7 @@ flowchart LR
 | Backend logic and 11 tests | ✅ Done. All tests pass in GitHub Actions. |
 | Website (5 pages) and walkthrough video | ✅ Done. Live at https://shivaraaman.github.io/Metasupply/ |
 | Security fix for npm advisories | 🔄 [PR #1](https://github.com/shivaraaman/Metasupply/pull/1) is waiting for review. |
-| Site reads the canister ID from `canister_ids.json` | 🔄 In progress on a separate branch. |
+| Site reads the canister ID from `canister_ids.json` | 🔄 [PR #2](https://github.com/shivaraaman/Metasupply/pull/2) is waiting for review. |
 | Backend deployed to ICP mainnet | ⏳ To do. The owner must run this with their own dfx identity and cycles. |
 | Instagram link | Optional. It's empty in `config.ts`, so the site shows "coming soon". |
 
@@ -106,11 +106,12 @@ All of this work was done with Claude in December 2026.
 - Upgraded `react-router-dom` from v6 to v7 and ran `npm audit fix`.
 - npm audit issues dropped from 18 to 2. The remaining 2 come from Vite/esbuild, only affect the local dev server, and need a major Vite upgrade (5 → 8).
 
-**4 Dec 2026: connecting the live site to the canister (in progress)**
+**4 Dec 2026: connecting the live site to the canister ([PR #2](https://github.com/shivaraaman/Metasupply/pull/2))**
 - `vite.config.js` now falls back to the mainnet ID in `canister_ids.json` when building for mainnet. After the backend is deployed, committing that file connects the live site, and the repo variable becomes an optional override.
+- Tested three builds: with a test `canister_ids.json`, where the ID lands in the bundle; without the file, where the build works as before; and with the env variable set, where the variable wins. The README and the `deploy.yml` comment were updated to match.
 
 **4 Dec 2026: documentation**
-- Published an explainer page with an architecture diagram and upgrade ideas, then added it to the repo as this file (`docs/ARCHITECTURE.md`).
+- Published an explainer page with an architecture diagram and upgrade ideas, then added it to the repo as this file, `docs/ARCHITECTURE.md` ([PR #3](https://github.com/shivaraaman/Metasupply/pull/3)).
 
 ### Next step for the owner: deploy the backend
 
