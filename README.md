@@ -270,7 +270,7 @@ npm start                        # http://localhost:8080
 
 | Variable | Purpose | Default |
 |---|---|---|
-| `CANISTER_ID_METASUPPLY_BACKEND` | Backend canister ID | read from `.env`, which `dfx deploy` writes |
+| `CANISTER_ID_METASUPPLY_BACKEND` | Backend canister ID | read from `.env`, which `dfx deploy` writes; mainnet builds fall back to `canister_ids.json` |
 | `CANISTER_ID_INTERNET_IDENTITY` | Local Internet Identity canister | read from `.env`; unused on mainnet |
 | `DFX_NETWORK` | `ic` for mainnet, anything else for local | `local` |
 | `BASE_PATH` | URL path the site is served from | `/` (`/Metasupply/` on GitHub Pages) |
@@ -297,7 +297,7 @@ Commit the `canister_ids.json` that dfx creates, so later deploys upgrade the sa
 
 Every push to the `deployment` branch runs the workflow, which tests the backend and builds and publishes the frontend to the `gh-pages` branch.
 
-1. In **Settings → Secrets and variables → Actions → Variables**, add `CANISTER_ID_METASUPPLY_BACKEND` with the mainnet canister ID.
+1. Commit `canister_ids.json` from the mainnet deploy above. The build reads the backend canister ID from it. (Optionally, a repository variable `CANISTER_ID_METASUPPLY_BACKEND` under **Settings → Secrets and variables → Actions → Variables** overrides it.)
 2. In **Settings → Pages**, set **Source** to *Deploy from a branch*, branch `gh-pages`, folder `/ (root)`.
 3. Push to `deployment`, or re-run the workflow. The site appears at **https://shivaraaman.github.io/Metasupply/**.
 

@@ -52,8 +52,8 @@ jobs:
           # GitHub Pages serves this project from https://<user>.github.io/<repo>/
           BASE_PATH: /${{ github.event.repository.name }}/
           DFX_NETWORK: ic
-          # Set this repository variable to the backend canister ID on the IC mainnet
-          # (Settings → Secrets and variables → Actions → Variables).
+          # The backend canister ID comes from the committed canister_ids.json.
+          # This optional repository variable overrides it (Settings → Secrets and variables → Actions → Variables).
           CANISTER_ID_METASUPPLY_BACKEND: ${{ vars.CANISTER_ID_METASUPPLY_BACKEND }}
 
       - name: Deploy to GitHub Pages
