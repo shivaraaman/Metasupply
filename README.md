@@ -6,7 +6,7 @@
 
 **Proof of origin for papers, files and AI-generated content, sealed on the Internet Computer.**
 
-[Live website](https://shivaraaman.github.io/Metasupply/) · [Walkthrough video](#-walkthrough-video) · [Architecture](#-architecture) · [Local setup](#-local-setup)
+[Live website](https://shivaraaman.github.io/Metasupply/) · [Walkthrough video](#-walkthrough-video) · [Architecture](#-architecture) · [Simple explainer](docs/ARCHITECTURE.md) · [Local setup](#-local-setup)
 
 </div>
 
